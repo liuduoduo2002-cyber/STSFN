@@ -37,7 +37,7 @@ directories. Use a fresh output directory to avoid mixing versions.
 python main.py sldct --input-dir "input" --hour-dir "hour_output" --day-dir "day_output" --year 2025 --product trop
 ```
 
-Use `--product total` for the manuscript's TotVCD parameter preset. Use --product total for TotVCD and --product trop for TroVCD. The SLDCT outputs
+Use --product total for TotVCD and --product trop for TroVCD. The SLDCT outputs
 contain `Data` in MAT v7.3 format. If MATLAB is not on PATH, pass `--matlab`
 with the full path to `matlab.exe`.
 
