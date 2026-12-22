@@ -17,9 +17,13 @@ h5py and scikit-learn.
 | main.py | Main entry point for SLDCT and RMSF. |
 | SLDCT_core.p | Executable MATLAB implementation of SLDCT. |
 | RMSF_core.cp310-win_amd64.pyd | Compiled Python implementation of RMSF. |
-| Resnet_total.model | Pretrained RMSF model for NO2 TotVCD. |
-| Resnet_trop.model | Pretrained RMSF model for NO2 TroVCD. |
-| requirements.txt | Python dependencies and their versions. |
+| environment.txt | Information on the required computational environment and dependencies. |
+| Resnet_total.model | Pretrained RMSF model for NO2 TotVCD (available in Releases). |
+| Resnet_trop.model | Pretrained RMSF model for NO2 TroVCD (available in Releases). |
+
+The pretrained models can be downloaded from
+[GitHub Releases (v1.0.1)](https://github.com/liuduoduo2002-cyber/STSFN/releases/tag/v1.0.1).
+After downloading, place the model files in a local directory named `models`.
 
 ## SLDCT
 
@@ -30,7 +34,7 @@ longitude columns; filenames must contain the date and UTC time
 directories. Use a fresh output directory to avoid mixing versions.
 
 ```powershell
-python main.py train --train-data "trainData_trop.mat" --model-file "models/Resnet_trop_new.model"
+python main.py sldct --input-dir "input" --hour-dir "hour_output" --day-dir "day_output" --year 2025 --product trop
 ```
 
 Use `--product total` for the manuscript's TotVCD parameter preset. Use --product total for TotVCD and --product trop for TroVCD. The SLDCT outputs
@@ -48,8 +52,8 @@ not included in these executables. Feature order and other details must
 match the original preparation procedure.
 
 ```powershell
-python main.py train --train-data "F:\GEMS_NO2\trainData\trainData_trop_2324.mat" --model-file "D:\models\Resnet_trop.model"
-python main.py predict --input-dir "F:\GEMS_NO2\2023ML\input\trop" --output-dir "F:\GEMS_NO2\2023ML\output" --model-file "D:\models\Resnet_trop.model"
+python main.py train --train-data "trainData_trop.mat" --model-file "models/Resnet_trop_new.model"
+python main.py predict --input-dir "input_trop" --output-dir "output_trop" --model-file "models/Resnet_trop.model"
 ```
 
 For published-data verification, use the exact archived trained model, not a
