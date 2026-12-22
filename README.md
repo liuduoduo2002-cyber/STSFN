@@ -1,4 +1,6 @@
-# SLDCT and RMSF executable research package
+# STSFN: Executable Research Package
+
+This repository provides the executable implementation and pretrained models associated with our study entitled "Seamless Hourly Atmospheric NO₂ Reconstruction with a Spatiotemporal Self-Correlation Informed Deep Fusion Network".
 
 `main.py` is the public entry point. The SLDCT and RMSF implementations are
 distributed as MATLAB P-code and a Windows CPython extension, respectively.
@@ -6,7 +8,18 @@ The release requires a compatible MATLAB installation (including Image
 Processing Toolbox and Parallel Computing Toolbox for the original algorithm
 and parallel loops), the Python version/architecture matching the extension,
 and the original RMSF dependencies, including PyTabKit, PyTorch, NumPy, SciPy,
-h5py and scikit-learn. Consult the build manifest and MATLAB environment record.
+h5py and scikit-learn. 
+
+## Repository Contents
+
+| File | Description |
+| --- | --- |
+| main.py | Main entry point for SLDCT and RMSF. |
+| SLDCT_core.p | Executable MATLAB implementation of SLDCT. |
+| RMSF_core.cp310-win_amd64.pyd | Compiled Python implementation of RMSF. |
+| Resnet_total.model | Pretrained RMSF model for NO2 TotVCD. |
+| Resnet_trop.model | Pretrained RMSF model for NO2 TroVCD. |
+| requirements.txt | Python dependencies and their versions. |
 
 ## SLDCT
 
@@ -17,12 +30,10 @@ longitude columns; filenames must contain the date and UTC time
 directories. Use a fresh output directory to avoid mixing versions.
 
 ```powershell
-python main.py sldct --input-dir "F:\GEMS_NO2\2025GridQA\trop" --hour-dir "F:\GEMS_NO2\2025DCT\Hour\trop" --day-dir "F:\GEMS_NO2\2025DCT\Day\trop" --year 2025 --product trop
+python main.py train --train-data "trainData_trop.mat" --model-file "models/Resnet_trop_new.model"
 ```
 
-Use `--product total` for the manuscript's TotVCD parameter preset. Its numerical
-agreement with the original TotVCD production version must be verified before
-this package is represented as the exact research release. The SLDCT outputs
+Use `--product total` for the manuscript's TotVCD parameter preset. Use --product total for TotVCD and --product trop for TroVCD. The SLDCT outputs
 contain `Data` in MAT v7.3 format. If MATLAB is not on PATH, pass `--matlab`
 with the full path to `matlab.exe`.
 
@@ -59,6 +70,9 @@ The default tolerances are zero. If nonzero tolerances are scientifically
 justified, report them along with measured differences. The command reports
 nonmatching filenames, shapes, NaN/Inf masks and numerical values.
 
-The compiled package alone does not certify reproducibility. Before depositing
-it as a formal release, verify the source and model provenance, exact output
-agreement, dependency versions, and third-party license requirements.
+## Data Availability
+
+The final fused NO2 products are available on Zenodo:
+
+- NO2 TotVCD: https://doi.org/10.5281/zenodo.20388990
+- NO2 TroVCD: https://doi.org/10.5281/zenodo.20411711
